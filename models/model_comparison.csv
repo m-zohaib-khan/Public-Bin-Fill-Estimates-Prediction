@@ -1,0 +1,4 @@
+,accuracy_test,precision_test,recall_test,f1_test,roc_auc_test,cv_accuracy,cv_precision,cv_recall,cv_f1,cv_roc_auc
+Logistic Regression,0.6574,0.3636,0.64,0.4638,0.7643,0.7333,0.4171,0.7067,0.5235,0.8138
+Decision Tree,0.6944,0.4231,0.88,0.5714,0.8292,0.7056,0.3967,0.8,0.5296,0.7654
+Random Forest,0.6667,0.3878,0.76,0.5135,0.8241,0.7222,0.4171,0.8267,0.5535,0.8377

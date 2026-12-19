@@ -1,0 +1,132 @@
+{
+  "project": "DSC293 / Pakistan Field Capstone - Project 25/35: Public Bin Fill Estimates",
+  "decision_question": "Predict whether bin is in high-fill band",
+  "data_source": "synthetic placeholder logs - replace with approved field logs (same 5 columns)",
+  "decision_threshold": 0.5,
+  "service_risk_bands": {
+    "high": 0.6,
+    "monitor": 0.35
+  },
+  "best_model": "Random Forest",
+  "best_model_selection": "highest mean CV F1 on training period (5-fold stratified)",
+  "feature_cols": [
+    "bin_code",
+    "slot",
+    "day_of_week",
+    "is_weekend",
+    "lag1_fill_num",
+    "lag2_fill_num",
+    "fill_trend",
+    "same_slot_prev_day_fill",
+    "roll3_mean_fill",
+    "roll3_high_rate",
+    "roll6_high_rate",
+    "prev_service_seen",
+    "slots_since_last_service",
+    "service_slots_recent"
+  ],
+  "cat_features": [
+    "bin_code",
+    "slot",
+    "day_of_week"
+  ],
+  "num_features": [
+    "is_weekend",
+    "lag1_fill_num",
+    "lag2_fill_num",
+    "fill_trend",
+    "same_slot_prev_day_fill",
+    "roll3_mean_fill",
+    "roll3_high_rate",
+    "roll6_high_rate",
+    "prev_service_seen",
+    "slots_since_last_service",
+    "service_slots_recent"
+  ],
+  "target_col": "is_high",
+  "train_dates": [
+    "2026-12-02",
+    "2026-12-11"
+  ],
+  "test_dates": [
+    "2026-12-12",
+    "2026-12-14"
+  ],
+  "n_train": 360,
+  "n_test": 108,
+  "test_high_rate": 0.23148148148148148,
+  "cv_folds": 5,
+  "random_state": 42,
+  "use_oversampling": false,
+  "class_weight": "balanced",
+  "metrics": {
+    "Logistic Regression": {
+      "accuracy_test": 0.6574,
+      "precision_test": 0.3636,
+      "recall_test": 0.64,
+      "f1_test": 0.4638,
+      "roc_auc_test": 0.7643,
+      "cv_accuracy": 0.7333,
+      "cv_precision": 0.4171,
+      "cv_recall": 0.7067,
+      "cv_f1": 0.5235,
+      "cv_roc_auc": 0.8138
+    },
+    "Decision Tree": {
+      "accuracy_test": 0.6944,
+      "precision_test": 0.4231,
+      "recall_test": 0.88,
+      "f1_test": 0.5714,
+      "roc_auc_test": 0.8292,
+      "cv_accuracy": 0.7056,
+      "cv_precision": 0.3967,
+      "cv_recall": 0.8,
+      "cv_f1": 0.5296,
+      "cv_roc_auc": 0.7654
+    },
+    "Random Forest": {
+      "accuracy_test": 0.6667,
+      "precision_test": 0.3878,
+      "recall_test": 0.76,
+      "f1_test": 0.5135,
+      "roc_auc_test": 0.8241,
+      "cv_accuracy": 0.7222,
+      "cv_precision": 0.4171,
+      "cv_recall": 0.8267,
+      "cv_f1": 0.5535,
+      "cv_roc_auc": 0.8377
+    }
+  },
+  "confusion_matrices": {
+    "Logistic Regression": [
+      [
+        55,
+        28
+      ],
+      [
+        9,
+        16
+      ]
+    ],
+    "Decision Tree": [
+      [
+        53,
+        30
+      ],
+      [
+        3,
+        22
+      ]
+    ],
+    "Random Forest": [
+      [
+        53,
+        30
+      ],
+      [
+        6,
+        19
+      ]
+    ]
+  }
+}

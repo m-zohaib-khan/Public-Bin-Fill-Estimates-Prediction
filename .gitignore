@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Notebook / Colab artifacts
+bin_fill_artifacts.zip
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
