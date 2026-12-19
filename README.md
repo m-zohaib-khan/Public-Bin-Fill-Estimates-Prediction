@@ -148,14 +148,10 @@ Then open http://localhost:8501. The app has three tabs:
 
 ### 5.3 Deploy on Streamlit Community Cloud
 
-1. Create a GitHub repository named `public-bin-fill-estimates`. If you already have this project locally, create the GitHub repository **without** adding a README, license, or `.gitignore`.
-2. From the project root, initialize Git and push the project:
+1. Create a public GitHub repository named `public-bin-fill-estimates` under your account. Create it **without** adding a README, license, or `.gitignore`.
+2. From the project root, connect the existing local repository and push its `main` branch:
 
    ```powershell
-   git init
-   git add .
-   git commit -m "Prepare public bin fill dashboard"
-   git branch -M main
    git remote add origin https://github.com/<YOUR-USERNAME>/public-bin-fill-estimates.git
    git push -u origin main
    ```
